@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cosmo Connect - Discover, book, and connect with trusted local businesses in Cosmo City, South Africa.">
+<title>Cosmo Connect</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <div class="header">
+    <div class="brand" onclick="showPage('home')">
+      <div class="logo">C</div>
+      <div class="name"><span class="c1">Cosmo</span><span class="c2">Connect</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle dark mode"></div>
+      <div class="auth-wrap" id="authWrap"></div>
+      <div class="bell-wrap" onclick="toggleDropdown('notifDrop', event)" aria-label="Notifications">
+        <svg class="icon-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="badge" id="notifBadge" style="display:none;">1</span>
+        <div class="dropdown" id="notifDrop">
+          <div class="dropdown-head">Notifications <span class="clear" onclick="event.stopPropagation();clearNotif()">Clear All</span></div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+      <div class="menu-wrap" onclick="toggleDropdown('menuDrop', event)" aria-label="Menu">
+        <svg class="icon-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <div class="menu-dropdown" id="menuDrop">
+          <a onclick="showPage('home')">Home</a>
+          <a onclick="showPage('directory')">Browse Services</a>
+          <a onclick="showPage('need')">I Need It Now</a>
+          <a onclick="showPage('community')"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-1L3 20l1.3-3.9a8.38 8.38 0 0 1-1-4A8.5 8.5 0 0 1 12 3a8.38 8.38 0 0 1 9 8.5z"/></svg>Community Requests</a>
+          <a onclick="showPage('deals')"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20.6 11.6-8.2-8.2a2 2 0 0 0-1.4-.6H4a2 2 0 0 0-2 2v6.9c0 .5.2 1 .6 1.4l8.2 8.2a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Deals &amp; Specials</a>
+          <a onclick="showPage('events')"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Events Calendar</a>
+          <a onclick="showPage('emergency')"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.5 17a1.8 1.8 0 0 0 1.6 2.7h15.8A1.8 1.8 0 0 0 21.5 17L13.7 3.9a1.8 1.8 0 0 0-3.4 0z"/></svg>Emergency Contacts</a>
+          <a onclick="showPage('home')"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pricing</a>
+          <a onclick="showPage('dashboard')">Register as Provider</a>
+          <hr id="menuAccountDivider" style="display:none;">
+          <a id="menuAdminLink" onclick="showPage('admin')" style="display:none;"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5z"/></svg>Admin Dashboard</a>
+          <a id="menuOrdersLink" onclick="showPage('orders')" style="display:none;"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8V6a6 6 0 0 1 12 0v2"/><rect x="3" y="8" width="18" height="13" rx="2"/></svg>My Orders</a>
+          <a id="menuDashLink" onclick="showPage('dashboard')" style="display:none;"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Business Dashboard</a>
+          <a id="menuProfileLink" onclick="showPage('profile')" style="display:none;"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>My Profile</a>
+          <a id="menuBillingLink" onclick="showPage('dashboard')" style="display:none;"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Billing</a>
+          <hr id="menuAuthDivider">
+          <a id="menuAuthAction" class="danger" onclick="doSignOut()"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ============ HOME ============ -->
+  <div class="page active" id="page-home">
+    <div id="announceBanner"></div>
+
+    <div class="hero-v2">
+      <span class="hero-badge">Cosmo City &amp; Surrounding Areas</span>
+      <h1>Discover Local<span class="green">Businesses in Cosmo City</span></h1>
+      <p>Find, book, and connect with trusted local businesses &mdash; from barbers to plumbers, all in one place.</p>
+      <div class="search-wrap">
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="homeSearch" placeholder="Search businesses, services, or keywords" oninput="onHomeSearchInput()" onfocus="onHomeSearchInput()">
+          </div>
+          <button class="search-btn" onclick="goToDirectorySearch()" aria-label="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+        </div>
+        <div class="search-suggest" id="searchSuggest"></div>
+      </div>
+      <div class="quick-chips" id="quickChips"></div>
+    </div>
+
+    <div class="section-v2">
+      <div class="section-head">
+        <div><h2>Featured Businesses</h2><p>Top-rated and trusted in your area</p></div>
+        <span class="section-link" onclick="showPage('directory')">See all</span>
+      </div>
+    </div>
+    <div class="carousel" id="featuredCarousel"></div>
+
+    <div class="section-v2">
+      <div class="section-head">
+        <div><h2>Recently Added</h2><p>New to Cosmo Connect</p></div>
+        <span class="section-link" onclick="showPage('directory')">See all</span>
+      </div>
+    </div>
+    <div class="carousel" id="recentCarousel"></div>
+
+    <div class="section-v2" id="recommendSection" style="display:none;">
+      <div class="section-head">
+        <div><h2>&#10024; Recommended for You</h2><p>Smart picks based on your activity</p></div>
+      </div>
+    </div>
+    <div class="carousel" id="recommendCarousel"></div>
+
+    <div class="section-v2">
+      <div class="section-head">
+        <div><h2>Why Choose Cosmo Connect</h2><p>Built for the Cosmo City community</p></div>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h4>Verified Businesses</h4>
+        <p>Every listing is reviewed before it goes live, so you know who you're dealing with.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-1L3 20l1.3-3.9a8.4 8.4 0 0 1-1-4A8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></div>
+        <h4>Instant WhatsApp Contact</h4>
+        <p>Skip the back-and-forth &mdash; message any business directly on WhatsApp in one tap.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .7-5.3 4.8 1.6 6.9L12 17.8 5.7 21 7.3 14 2 9.2l7-.7z"/></svg></div>
+        <h4>Real Reviews</h4>
+        <p>Ratings and reviews from real Cosmo City residents, not paid placements.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6c-2-2-5.3-2-7.3 0L12 6l-1.5-1.4c-2-2-5.3-2-7.3 0-2 2.1-2 5.4 0 7.4L12 21l8.8-9c2-2 2-5.3 0-7.4z"/></svg></div>
+        <h4>Support Local</h4>
+        <p>Every booking keeps money and jobs inside the Cosmo City community.</p>
+      </div>
+    </div>
+
+    <div class="section-v2">
+      <div class="section-head">
+        <div><h2>Local Deals &amp; Specials</h2><p>Limited-time offers from local businesses</p></div>
+        <span class="section-link" onclick="showPage('deals')">See all</span>
+      </div>
+    </div>
+    <div class="carousel" id="dealsCarousel"></div>
+
+    <div class="section-v2">
+      <div class="section-head">
+        <div><h2>What Residents Say</h2><p>From the Cosmo City community</p></div>
+      </div>
+    </div>
+    <div class="carousel" id="testimonialsCarousel"></div>
+
+    <div class="section-v2">
+      <div class="section-head"><div><h2>Community Hub</h2><p>More ways to use Cosmo Connect</p></div></div>
+    </div>
+    <div class="strip-grid">
+      <div class="strip-tile" onclick="showPage('events')">
+        <div class="strip-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+        <h4>Events Calendar</h4><p>See what's happening nearby</p>
+      </div>
+      <div class="strip-tile" onclick="showPage('emergency')">
+        <div class="strip-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.5 17a1.8 1.8 0 0 0 1.6 2.7h15.8A1.8 1.8 0 0 0 21.5 17L13.7 3.9a1.8 1.8 0 0 0-3.4 0z"/></svg></div>
+        <h4>Emergency Contacts</h4><p>Numbers you may need fast</p>
+      </div>
+      <div class="strip-tile" onclick="showPage('announcements')">
+        <div class="strip-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a2 2 0 0 0 2 2h1l3 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d="M15 8a4 4 0 0 1 0 8M18 5a8 8 0 0 1 0 14"/></svg></div>
+        <h4>Announcements</h4><p>Community news &amp; updates</p>
+      </div>
+    </div>
+
+    <div class="cta-v2">
+      <span class="badge2">For Business Owners</span>
+      <h2>Own a business in Cosmo City?</h2>
+      <p>Get discovered by thousands of residents searching for services every day. Registering is free and takes minutes.</p>
+      <button class="cta-btn" onclick="showPage('dashboard')">Register Your Business</button>
+    </div>
+
+    <div class="site-footer">
+      <div class="brand"><div class="logo">C</div><div class="name"><span class="c1" style="color:#fff;">Cosmo</span><span class="c2">Connect</span></div></div>
+      <p class="tag">The number one platform for discovering, booking, and connecting with trusted local businesses in Cosmo City, South Africa.</p>
+      <div class="footer-cols">
+        <div><h4>Platform</h4>
+          <a onclick="showPage('directory')">Browse Services</a>
+          <a onclick="showPage('home')">Pricing</a>
+          <a onclick="showPage('dashboard')">Become a Provider</a>
+          <a onclick="toast('Cosmo Connect connects Cosmo City to trusted local services.')">About Us</a>
+        </div>
+        <div><h4>Community</h4>
+          <a onclick="showPage('events')">Events Calendar</a>
+          <a onclick="showPage('emergency')">Emergency Contacts</a>
+          <a onclick="showPage('announcements')">Announcements</a>
+        </div>
+        <div><h4>Support</h4>
+          <a onclick="toast('Terms of Service')">Terms of Service</a>
+          <a onclick="toast('Privacy Policy')">Privacy Policy</a>
+        </div>
+        <div><h4>Contact</h4>
+          <div class="addr">Cosmo City,<br>Johannesburg<br>South Africa<br>cosmoconnecttt@gmail.com</div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Cosmo Connect. Made for Cosmo City.</div>
+    </div>
+  </div>
+  <!-- ============ DIRECTORY ============ -->
+  <div class="page" id="page-directory">
+    <div class="section-v2" style="padding-top:20px;">
+      <div class="section-head"><div><h2>Browse Services</h2><p id="directoryCount">All businesses in Cosmo City</p></div></div>
+    </div>
+    <div class="search-plain">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="dirSearch" placeholder="Search businesses, services, or keywords" oninput="renderDirectory()">
+    </div>
+    <div class="cat-filter-row" id="dirCatFilter"></div>
+    <div class="cat-filter-row" id="dirSubFilter" style="display:none;"></div>
+    <div id="directoryList"></div>
+  </div>
+
+  <!-- ============ I NEED IT NOW ============ -->
+  <div class="page" id="page-need">
+    <div class="form-page">
+      <h2>Tell us what you need</h2>
+      <div class="success-box" id="needSuccess">Request sent! We'll connect you with providers shortly.</div>
+      <div class="field">
+        <label>Your Name <span class="req">*</span></label>
+        <input type="text" id="needName" placeholder="Your name">
+        <div class="errmsg" id="err-needName">Please enter your name.</div>
+      </div>
+      <div class="field">
+        <label>WhatsApp Number <span class="req">*</span></label>
+        <input type="text" id="needPhone" placeholder="082 123 4567">
+        <div class="errmsg" id="err-needPhone">Please enter a valid WhatsApp number.</div>
+      </div>
+      <div class="field">
+        <label>Location (Extension/Street)</label>
+        <input type="text" id="needLocation" placeholder="e.g. Ext 4, Cosmo City">
+      </div>
+      <div class="field">
+        <label>What do you need? <span class="req">*</span></label>
+        <select id="needCategory">
+          <option value="">Select a category</option>
+        </select>
+        <div class="errmsg" id="err-needCategory">Please choose a category.</div>
+      </div>
+      <div class="field">
+        <label>Details <span class="req">*</span></label>
+        <textarea id="needDetails" placeholder="Describe what you're looking for..."></textarea>
+        <div class="errmsg" id="err-needDetails">Please add some details.</div>
+      </div>
+      <button class="btn btn-primary" onclick="submitNeed()">Send Request</button>
+    </div>
+  </div>
+
+  <!-- ============ COMMUNITY REQUESTS ============ -->
+  <div class="page" id="page-community">
+    <div class="section-v2" style="padding-top:20px;">
+      <div class="section-head"><div><h2>Community Requests</h2><p>Ask for recommendations, find services, and help your neighbours</p></div></div>
+      <button class="btn btn-primary" style="width:auto;padding:13px 20px;margin-bottom:16px;" onclick="showPage('need')">+ New Request</button>
+    </div>
+    <div class="announce-banner" style="margin:0 20px 18px;">
+      <svg class="ic" style="color:var(--green-dark);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.5 17a1.8 1.8 0 0 0 1.6 2.7h15.8A1.8 1.8 0 0 0 21.5 17L13.7 3.9a1.8 1.8 0 0 0-3.4 0z"/></svg>
+      <div class="txt"><b>Stay safe</b>Always meet the seller in person, inspect the property or item, and never pay a deposit before verifying. Report any suspicious posts using the Report button.</div>
+    </div>
+    <div class="filter-row" id="communityFilters"></div>
+    <div id="communityPosts"></div>
+  </div>
+
+  <!-- ============ PROVIDER DETAIL ============ -->
+  <div class="page" id="page-provider">
+    <div class="back-row" onclick="showPage('directory')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back</div>
+    <div id="providerDetailBox"></div>
+  </div>
+
+  <!-- ============ DEALS ============ -->
+  <div class="page" id="page-deals">
+    <div class="section-v2" style="padding-top:20px;">
+      <div class="section-head"><div><h2>Deals &amp; Specials</h2><p>Limited-time offers from Cosmo City businesses</p></div></div>
+    </div>
+    <div id="dealsList" style="padding:0 20px 20px;"></div>
+  </div>
+
+  <!-- ============ EVENTS ============ -->
+  <div class="page" id="page-events">
+    <div class="section-v2" style="padding-top:20px;">
+      <div class="section-head"><div><h2>Events Calendar</h2><p>What's happening in Cosmo City</p></div></div>
+    </div>
+    <div id="eventsList" style="padding:0 20px 20px;"></div>
+  </div>
+
+  <!-- ============ EMERGENCY ============ -->
+  <div class="page" id="page-emergency">
+    <div class="section-v2" style="padding-top:20px;">
+      <div class="section-head"><div><h2>Emergency Contacts</h2><p>Save these numbers &mdash; you may need them fast</p></div></div>
+    </div>
+    <div id="emergencyList" style="padding-bottom:20px;"></div>
+  </div>
+
+  <!-- ============ ANNOUNCEMENTS ============ -->
+  <div class="page" id="page-announcements">
+    <div class="section-v2" style="padding-top:20px;">
+      <div class="section-head"><div><h2>Announcements</h2><p>News and updates from Cosmo Connect</p></div></div>
+    </div>
+    <div id="announcementsList" style="padding:0 20px 20px;"></div>
+  </div>
+  <!-- ============ ADMIN DASHBOARD ============ -->
+  <div class="page" id="page-admin">
+    <div class="section-v2" style="padding-top:20px;">
+      <h2>Admin Dashboard</h2>
+      <p class="sub" style="color:var(--gray);margin:4px 0 0;">Manage businesses, bookings, users, and content</p>
+    </div>
+    <div class="stat-grid" id="adminStats" style="margin-top:16px;"></div>
+    <div class="tabs-row" id="adminTabs"></div>
+    <div id="adminPanel"></div>
+  </div>
+
+  <!-- ============ BUSINESS OWNER DASHBOARD ============ -->
+  <div class="page" id="page-dashboard">
+    <div class="section-v2" style="padding-top:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+      <div>
+        <h2 style="margin-bottom:4px;">Business Dashboard</h2>
+        <p class="sub" style="color:var(--gray);margin:0;">Manage your listing</p>
+      </div>
+      <button class="small-btn" onclick="toggleProfileView()">View Profile</button>
+    </div>
+
+    <div id="profileViewBox"></div>
+    <div id="setupGuideBox"></div>
+    <div class="tabs-row" id="dashTabs"></div>
+    <div id="dashPanel"></div>
+  </div>
+
+  <!-- ============ MY ORDERS ============ -->
+  <div class="page" id="page-orders">
+    <div class="section-v2" style="padding-top:20px;">
+      <h2>My Orders</h2>
+      <p class="sub" style="color:var(--gray);margin:4px 0 0;">Your requests and bookings</p>
+    </div>
+    <div class="tabs-row" id="ordersTabs" style="margin-top:16px;"></div>
+    <div id="ordersPanel" style="padding:0 20px 20px;"></div>
+  </div>
+
+  <!-- ============ MY PROFILE ============ -->
+  <div class="page" id="page-profile">
+    <div class="section-v2" style="padding-top:20px;">
+      <h2>My Profile</h2>
+    </div>
+    <div id="profileHeaderBox" style="padding:0 20px 16px;"></div>
+    <div class="tabs-row" id="profileTabs"></div>
+    <div id="profilePanel" style="padding:0 20px 20px;"></div>
+  </div>
+
+  <!-- ============ SIGN IN ============ -->
+  <div class="page" id="page-signin">
+    <div class="auth-hero">
+      <div class="app-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+      </div>
+      <h1>Cosmo Connect</h1>
+      <p>Your community, one tap away</p>
+    </div>
+    <div class="auth-sheet">
+      <div class="auth-handle"></div>
+      <h2 id="authHeading" style="font-size:20px;font-weight:800;margin:0 0 16px;">Log In</h2>
+      <div id="googleBtnContainer" style="margin-bottom:14px;min-height:44px;"></div>
+      <div class="auth-divider">OR</div>
+      <div class="success-box" id="authError" style="background:#fde3e2;border-color:#f3b7b3;color:var(--danger);"></div>
+      <div class="field" id="authNameField" style="display:none;">
+        <label>Full Name</label>
+        <input type="text" id="authName" placeholder="Your full name">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="authEmail" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="authPassword" placeholder="Password">
+      </div>
+      <div class="field" id="authConfirmField" style="display:none;">
+        <label>Confirm Password</label>
+        <input type="password" id="authConfirmPassword" placeholder="Confirm password">
+      </div>
+      <button class="btn btn-primary" id="authSubmitBtn" onclick="submitAuthForm()">Log In</button>
+      <div class="auth-footer-link" id="authFooterLink"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="errorBanner" style="display:none;position:fixed;inset:0;background:#fff;color:#111;z-index:9999;padding:20px;font-family:monospace;font-size:13px;overflow:auto;white-space:pre-wrap;"></div>
+<script src="app.js"></script>
+</body>
+</html>
